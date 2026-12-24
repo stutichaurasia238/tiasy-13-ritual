@@ -4,776 +4,925 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>13 Magical Night Ritual — TIASY LABS</title>
-  <meta name="theme-color" content="#3A1054" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --plum: #3A1054;
-      --plum-deep: #220733;
-      --gold: #D4AF37;
-      --gold-light: #F5E095;
-      --pink: #FF4F8B;
-      --cream: #FFF8EB;
+      --plum-deep: #1b0529;
+      --plum: #2f0b47;
+      --plum-card: #240736;
+      --gold: #d4af37;
+      --gold-light: #f6e29c;
+      --pink: #ff4f8b;
+      --cream: #fcf9f2;
+      --muted: rgba(252, 249, 242, 0.72);
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(255, 79, 139, 0.22), transparent 36%),
-        radial-gradient(circle at 85% 18%, rgba(212, 175, 55, 0.2), transparent 40%),
-        linear-gradient(165deg, var(--plum-deep) 0%, var(--plum) 52%, #190526 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       color: var(--cream);
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 79, 139, 0.25), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(212, 175, 55, 0.22), transparent 42%),
+        linear-gradient(165deg, var(--plum-deep) 0%, var(--plum) 55%, #12031c 100%);
+      padding: 18px;
+      line-height: 1.45;
     }
-    .font-display { font-family: 'Cinzel', Georgia, serif; }
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #FFF3C4 0%, #D4AF37 48%, #FF9EBD 100%);
+
+    .app { max-width: 1160px; margin: 0 auto; }
+
+    .font-display { font-family: Georgia, "Times New Roman", serif; }
+
+    .gold-text {
+      background: linear-gradient(135deg, #fff3c4 0%, #d4af37 48%, #ff9ebd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .gold-frame {
+
+    .panel {
+      background: rgba(36, 7, 54, 0.88);
       border: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 248, 235, 0.07);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      margin-bottom: 18px;
     }
-    .wish-card { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
-    .wish-card.pickable { cursor: pointer; }
-    .wish-card.pickable:hover { transform: translateY(-2px); border-color: rgba(245, 224, 149, 0.85); }
-    .wish-card.picked {
-      border-color: #FF4F8B;
-      background: linear-gradient(145deg, rgba(255, 79, 139, 0.25), rgba(212, 175, 55, 0.16));
-      box-shadow: 0 0 0 2px rgba(255, 79, 139, 0.55), 0 10px 24px rgba(0, 0, 0, 0.35);
+
+    /* Header */
+    .header { text-align: center; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
     }
-    .wish-card.released { opacity: 0.65; border-color: rgba(212, 175, 55, 0.22); background: rgba(255, 255, 255, 0.03); }
-    .wish-card.thirteenth {
-      border-color: rgba(212, 175, 55, 0.85);
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), rgba(255, 79, 139, 0.12));
+    .header h1 { font-size: clamp(24px, 3.6vw, 38px); margin-top: 6px; }
+    .header p { font-size: 13.5px; color: var(--muted); max-width: 680px; margin: 8px auto 0; }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
     }
-    .wish-card.thirteenth.unlocked {
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.65), 0 0 36px rgba(212, 175, 55, 0.35);
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(58, 16, 84, 0.85);
+      color: var(--gold-light);
+      cursor: pointer;
     }
-    @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
-      50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+    .pill:hover { border-color: var(--gold-light); }
+    .pill-pink { background: rgba(255, 79, 139, 0.18); border-color: rgba(255, 79, 139, 0.55); color: #ffd1e2; cursor: default; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
-    .chime-pulse { animation: pulseGold 1.4s ease-out 2; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; color: #1a1024 !important; }
-      .gold-frame { box-shadow: none !important; border-color: #3A1054 !important; }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-gold { background: linear-gradient(135deg, #f6e29c 0%, #d4af37 100%); color: #1b0529; }
+    .btn-pink { background: linear-gradient(135deg, #ff4f8b 0%, #d81b60 100%); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: var(--cream); }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .step-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--muted);
+    }
+    .step-chip.active {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* Step 1 Wishes Grid */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .wish-input-box {
+      background: rgba(18, 3, 28, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .wish-input-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .wish-input-box input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #fff;
+      font-family: inherit;
+    }
+    .wish-input-box input:focus { outline: none; border-color: var(--pink); }
+
+    /* Step 3 Layout */
+    .ritual-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .ritual-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Ornate Tarot Card Grid */
+    .tarot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .tarot-card {
+      position: relative;
+      height: 158px;
+      border-radius: 14px;
+      border: 2px solid rgba(212, 175, 55, 0.72);
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.16), transparent 65%),
+        linear-gradient(155deg, #3f125d 0%, #1d062d 100%);
+      color: var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 8px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 0 0 3px rgba(212, 175, 55, 0.18);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      text-align: center;
+    }
+
+    .tarot-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(246, 226, 156, 0.42);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    .tarot-card:hover:not(.released) {
+      transform: translateY(-6px) rotate(-1deg);
+      border-color: #fff3c4;
+      box-shadow: 0 16px 30px rgba(255, 79, 139, 0.28), 0 0 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .tarot-card .symbol { font-size: 26px; line-height: 1; text-shadow: 0 0 12px rgba(246, 226, 156, 0.55); }
+    .tarot-card .num { font-family: Georgia, serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
+    .tarot-card .tag { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.85; }
+
+    .tarot-card.released {
+      opacity: 0.42;
+      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.04);
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .tarot-card.final-unlocked {
+      border-color: #fff3c4;
+      background:
+        radial-gradient(circle at center, rgba(255, 79, 139, 0.32), transparent 68%),
+        linear-gradient(145deg, #63440d 0%, #3a1054 100%);
+      animation: glowPulse 1.8s infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 10px 26px rgba(0,0,0,0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0), 0 10px 30px rgba(255,79,139,0.35); }
+    }
+
+    /* Vessel Canvas */
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+    }
+    .mode-btn.active-fire { background: var(--pink); color: #fff; }
+    .mode-btn.active-water { background: #0ea5e9; color: #fff; }
+
+    .vessel-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: #12031c;
+      margin-top: 12px;
+    }
+    canvas { display: block; width: 100%; height: 260px; }
+    .vessel-status {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    /* History */
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .history-item {
+      background: rgba(18, 3, 28, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+    }
+
+    /* Reveal Screen */
+    .reveal-box {
+      text-align: center;
+      padding: 28px 20px;
+      border: 2px solid var(--gold);
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.22), transparent 65%),
+        rgba(36, 7, 54, 0.94);
+    }
+    .reveal-wish {
+      font-family: Georgia, serif;
+      font-size: clamp(22px, 3vw, 32px);
+      color: #fff3c4;
+      margin: 14px auto;
+      max-width: 680px;
+    }
+
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      text-align: left;
+    }
+    .eco-card {
+      background: rgba(58, 16, 84, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .email-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 480px;
+      margin: 12px auto 0;
+    }
+    .email-form input {
+      flex: 1;
+      min-width: 210px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: #14031f;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #12031c;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 99;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.5);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#FF4F8B]/40 selection:text-white">
-  <div class="max-w-6xl mx-auto px-4 py-6 sm:py-10">
-    <!-- Top Brand Header -->
-    <header class="gold-frame rounded-3xl bg-[#2A0940]/85 backdrop-blur-md p-6 sm:p-8 mb-6">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5E095]">
-            <span>TIASY LABS</span>
-            <span class="text-[#FF4F8B]">•</span>
-            <span>Typical problems to easy solutions</span>
-          </div>
-          <h1 class="font-display text-2xl sm:text-4xl font-bold gold-gradient-text mt-2">
-            13 Magical Night Ritual
-          </h1>
-          <p class="text-sm sm:text-base text-[#FFF8EB]/80 mt-2 max-w-2xl">
-            Write 13 wishes, shuffle and seal them, click a card to pick tonight's release, and unlock your 13th wish for 2027.
-          </p>
-        </div>
-
-        <div class="no-print flex flex-wrap items-center gap-2.5">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-[#FF4F8B]/15 border border-[#FF4F8B]/40 px-3 py-1.5 text-xs font-medium text-[#FFD1E2]">
-            <span class="w-2 h-2 rounded-full bg-[#FF4F8B]"></span>
-            10% supports children's education
-          </span>
-          <button id="installGuideBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-[#FF4F8B]/20 border border-[#FF4F8B]/50 hover:bg-[#FF4F8B]/30 px-3.5 py-1.5 text-xs font-semibold text-[#FFD1E2] transition">
-            <span>📲</span><span>Install App</span>
-          </button>
-          <button id="soundToggleBtn" type="button" aria-label="Toggle Sound" class="inline-flex items-center gap-1.5 rounded-full bg-[#3A1054] border border-[#D4AF37]/50 hover:border-[#F5E095] px-3.5 py-1.5 text-xs font-semibold text-[#F5E095] transition">
-            <span id="soundIcon">🔊</span><span id="soundLabel">Sound On</span>
-          </button>
-          <button id="testChimeBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-[#D4AF37]/40 hover:border-[#F5E095] px-3.5 py-1.5 text-xs font-semibold text-[#F5E095] transition">
-            ♪ Test Chime
-          </button>
-          <button id="resetBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 px-3.5 py-1.5 text-xs font-semibold text-[#FFF8EB] transition">
-            ↺ Reset Ritual
-          </button>
-        </div>
-      </div>
-
-      <!-- Progress & Backup Strip -->
-      <div class="mt-6 pt-5 border-t border-[#D4AF37]/25 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="flex-1">
-          <div class="flex items-center justify-between text-xs uppercase tracking-wider text-[#F5E095]/90 mb-2">
-            <span id="progressLabel">0 of 12 Surrendered • Wish #13 Sealed</span>
-            <span id="statusBadge" class="text-[#FFD1E2]">Drafting</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full bg-black/40 overflow-hidden border border-[#D4AF37]/25">
-            <div id="progressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-[#FF4F8B] via-[#D4AF37] to-[#FFF3C4] transition-all duration-500"></div>
-          </div>
-        </div>
-
-        <div class="no-print flex flex-wrap items-center gap-2">
-          <button id="exportJsonBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 border border-[#D4AF37]/35 px-3 py-2 text-xs font-semibold text-[#FFF8EB] transition">
-            Export JSON
-          </button>
-          <label class="cursor-pointer rounded-xl bg-white/10 hover:bg-white/20 border border-[#D4AF37]/35 px-3 py-2 text-xs font-semibold text-[#FFF8EB] transition">
-            Import JSON
-            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
-          </label>
-          <button onclick="window.print()" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 border border-[#D4AF37]/35 px-3 py-2 text-xs font-semibold text-[#FFF8EB] transition">
-            Print Chits
-          </button>
-        </div>
+<body>
+  <div class="app">
+    <header class="panel header">
+      <div class="eyebrow">TIASY LABS • 2027 Companion</div>
+      <h1 class="font-display gold-text">13 Magical Night Ritual</h1>
+      <p>Write 13 wishes, shuffle &amp; seal them into ornate tarot cards, surrender 12 over 12 nights by Fire or Water, and reveal your 13th keepsake wish.</p>
+      <div class="badge-row">
+        <span class="pill pill-pink">● 10% supports children's education</span>
+        <button type="button" class="pill" id="soundToggleBtn">🔊 Sound On</button>
+        <button type="button" class="pill" id="testChimeBtn">♪ Test Chime</button>
+        <button type="button" class="pill" id="resetBtn">↺ Reset Ritual</button>
       </div>
     </header>
 
-    <!-- Main 2-Column Ritual Workspace -->
-    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Left: 13 Wishes Grid -->
-      <section class="lg:col-span-7 gold-frame rounded-3xl bg-[#2A0940]/80 p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="font-display text-lg sm:text-xl font-bold text-[#F5E095]">Your 13 Wishes</h2>
-            <p id="cardsHint" class="text-xs text-[#FFF8EB]/70">Write 13 wishes, then click "Shuffle &amp; Seal 13 Cards" to pick one per night.</p>
-          </div>
-          <div class="no-print flex flex-wrap gap-2">
-            <button id="sampleBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 text-xs font-semibold transition">
-              Fill Sample Wishes
-            </button>
-            <button id="pickRandomBtn" type="button" class="hidden rounded-xl bg-white/15 hover:bg-white/25 border border-[#F5E095]/50 px-3 py-1.5 text-xs font-semibold text-[#F5E095] transition">
-              🎲 Pick Random Card
-            </button>
-            <button id="shuffleSealBtn" type="button" class="rounded-xl bg-gradient-to-r from-[#FF4F8B] to-[#D4AF37] text-[#1D062B] font-bold px-3.5 py-1.5 text-xs shadow-lg hover:brightness-110 transition">
-              Shuffle &amp; Seal 13 Cards
-            </button>
-          </div>
-        </div>
-
-        <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-      </section>
-
-      <!-- Right: Release Vessel & 13th-Wish Reveal -->
-      <section class="lg:col-span-5 flex flex-col gap-6">
-        <div class="gold-frame rounded-3xl bg-[#2A0940]/85 p-5 sm:p-6">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <h2 class="font-display text-lg sm:text-xl font-bold text-[#F5E095]">Nightly Release Vessel</h2>
-            <div class="no-print inline-flex rounded-xl bg-black/35 p-1 border border-[#D4AF37]/30">
-              <button id="modeFireBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#FF4F8B] text-white transition">
-                Fire Pot
-              </button>
-              <button id="modeWaterBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-[#FFF8EB]/75 hover:text-white transition">
-                Water Dissolve
-              </button>
-            </div>
-          </div>
-
-          <p class="text-xs text-[#FFF8EB]/75 mb-3">
-            Safety reminder: For real-world fire release, always use a lidded heatproof pot over salt or sand. Flame-free water dissolve is always safe indoors.
-          </p>
-
-          <div class="relative rounded-2xl overflow-hidden border border-[#D4AF37]/40 bg-[#14031F]">
-            <canvas id="vesselCanvas" width="600" height="320" class="w-full h-56 sm:h-64 block"></canvas>
-            <div id="vesselOverlayText" class="pointer-events-none absolute inset-x-0 bottom-3 text-center text-xs font-medium tracking-wide text-[#FFF8EB]/90 px-4 drop-shadow">
-              Shuffle &amp; seal your 13 cards to begin Night 1.
-            </div>
-          </div>
-
-          <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
-            <select id="cardSelect" class="flex-1 rounded-xl bg-[#190526] border border-[#D4AF37]/40 px-3 py-2.5 text-sm text-[#FFF8EB] focus:outline-none focus:border-[#FF4F8B]">
-              <option value="">Seal cards first...</option>
-            </select>
-            <button id="releaseBtn" type="button" disabled class="rounded-xl bg-[#D4AF37] text-[#1D062B] font-bold px-5 py-2.5 text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#F5E095] transition">
-              Release Wish
-            </button>
-          </div>
-        </div>
-
-        <!-- 13th Wish Reveal & TIASY LABS Handoff -->
-        <div id="revealCard" class="gold-frame rounded-3xl bg-[#2A0940]/85 p-5 sm:p-6">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#FF4F8B]">Wish #13 Keepsake</span>
-            <button id="replayChimeBtn" type="button" class="no-print text-xs font-semibold text-[#F5E095] hover:underline">
-              ♪ Replay 13th-Wish Chime
-            </button>
-          </div>
-          <h3 id="revealTitle" class="font-display text-xl font-bold gold-gradient-text mt-1">
-            Sealed Until 12 Wishes Are Released
-          </h3>
-          <p id="revealWishText" class="text-sm text-[#FFF8EB]/80 mt-2">
-            Once you surrender all 12 wishes, your 13th wish unlocks here with a golden chime and your 2027 TIASY LABS next steps.
-          </p>
-
-          <div id="handoffBox" class="hidden mt-5 pt-4 border-t border-[#D4AF37]/30 space-y-2.5">
-            <p class="text-xs uppercase tracking-wider text-[#F5E095] font-semibold">Continue Your 2027 Momentum</p>
-            <a href="https://tiasylabs.gumroad.com" target="_blank" rel="noopener noreferrer" class="block rounded-2xl bg-white/10 hover:bg-white/15 border border-[#D4AF37]/35 p-3 transition">
-              <div class="text-sm font-bold text-[#FFF8EB]">2027 Flex Savings Challenge</div>
-              <div class="text-xs text-[#FFF8EB]/70">Turn intention into a 52-week flexible habit on Gumroad.</div>
-            </a>
-            <a href="https://tiasylabs.gumroad.com" target="_blank" rel="noopener noreferrer" class="block rounded-2xl bg-gradient-to-r from-[#FF4F8B]/25 to-[#D4AF37]/25 hover:brightness-110 border border-[#FF4F8B]/50 p-3 transition">
-              <div class="text-sm font-bold text-[#F5E095]">The Flex Wealth Architecture System</div>
-              <div class="text-xs text-[#FFF8EB]/80">Full 2027 planning, buffers, and wealth tracking at TIASY LABS.</div>
-            </a>
-          </div>
-        </div>
-
-        <!-- History Log -->
-        <div class="gold-frame rounded-3xl bg-[#2A0940]/80 p-5">
-          <h3 class="font-display text-base font-bold text-[#F5E095] mb-2.5">13-Night Release Log</h3>
-          <ul id="historyLog" class="space-y-2 text-xs text-[#FFF8EB]/80 max-h-52 overflow-y-auto pr-1">
-            <li class="text-[#FFF8EB]/50">No releases recorded yet.</li>
-          </ul>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- PWA Install Guide Modal -->
-  <div id="installModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
-    <div class="gold-frame rounded-3xl bg-[#2A0940] max-w-lg w-full p-6 sm:p-7 relative text-[#FFF8EB]">
-      <button id="closeInstallModalBtn" type="button" aria-label="Close install guide" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold">✕</button>
-      <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#FF4F8B]">13-Night Companion • PWA Ready</p>
-      <h2 id="installModalTitle" class="font-display text-xl sm:text-2xl font-bold gold-gradient-text mt-1">
-        Keep Your 13-Night Ritual on Your Home Screen
-      </h2>
-      <p class="text-xs sm:text-sm text-[#FFF8EB]/80 mt-2">
-        Because browser storage stays on a hosted URL, installing TIASY LABS makes it easier to return every evening for 13 nights.
-      </p>
-      <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-[#FFF8EB]/90">
-        <li><strong>Android / Chrome:</strong> Tap the menu (⋮) → <em>Install app</em> or <em>Add to Home screen</em>.</li>
-        <li><strong>iPhone / Safari:</strong> Tap <em>Share</em> (□↑) → <em>Add to Home Screen</em>.</li>
-        <li><strong>Desktop:</strong> Click the install icon in the address bar, and export JSON backups periodically.</li>
-      </ul>
+    <div class="stepper">
+      <span class="step-chip active" id="chip1">1. Write 13 Wishes</span>
+      <span class="step-chip" id="chip3">2. Pick Tarot Card &amp; Release</span>
+      <span class="step-chip" id="chip4">3. Reveal 13th Wish</span>
     </div>
+
+    <!-- STEP 1: WRITE 13 WISHES -->
+    <section id="step1Section" class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 class="font-display" style="font-size:20px;color:var(--gold-light);">Write Your 13 Wishes</h2>
+          <p style="font-size:12.5px;color:var(--muted);">Then shuffle &amp; seal them so you pick blindly like drawing a tarot card.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-ghost" id="fillSampleBtn">Fill Sample Wishes</button>
+          <button type="button" class="btn btn-gold" id="shuffleSealBtn">Shuffle &amp; Seal 13 Tarot Cards →</button>
+        </div>
+      </div>
+      <div class="wishes-grid" id="wishesGrid"></div>
+    </section>
+
+    <!-- STEP 3: PICK TAROT CARD & RELEASE -->
+    <section id="step3Section" class="hidden">
+      <div class="ritual-layout">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <h2 class="font-display" style="font-size:20px;color:var(--gold-light);" id="deckHeading">Choose Tonight's Sealed Card</h2>
+              <p style="font-size:12px;color:var(--muted);" id="deckSub">Tap any face-down tarot card to release it into the vessel (0 / 12 released).</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="reshuffleBtn" style="padding:7px 12px;font-size:11.5px;">↻ Reshuffle Deck</button>
+          </div>
+          <div class="tarot-grid" id="cardsGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <h2 class="font-display" style="font-size:18px;color:var(--gold-light);">Release Vessel</h2>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active-fire" id="modeFireBtn">🔥 Fire Pot</button>
+              <button type="button" class="mode-btn" id="modeWaterBtn">💧 Water</button>
+            </div>
+          </div>
+          <div class="vessel-wrap">
+            <canvas id="vesselCanvas" width="520" height="260"></canvas>
+            <div class="vessel-status" id="vesselStatus">Tap a tarot card to release</div>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:10px;">
+            Safety tip: For physical fire release, always use a lidded heatproof pot over salt or sand. Flame-free water dissolve is always safe indoors.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="font-display" style="font-size:16px;color:var(--gold-light);">13-Night Release Log</h3>
+        <div class="history-grid" id="historyLog"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4: REVEAL 13TH WISH + EMAIL CAPTURE + TRCLABS.GUMROAD.COM -->
+    <section id="step4Section" class="hidden">
+      <div class="panel reveal-box">
+        <div class="eyebrow">Night 13 Unlocked</div>
+        <h2 class="font-display gold-text" style="font-size:28px;margin-top:6px;">Your 13th Wish Keepsake</h2>
+        <div class="reveal-wish" id="revealedWishText">“...”</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px;">
+          <button type="button" class="btn btn-pink" id="replayChimeBtn">🔔 Replay Chime</button>
+          <button type="button" class="btn btn-gold" onclick="window.print()">🖨 Print / Save PDF</button>
+          <button type="button" class="btn btn-ghost" id="startNewBtn">↺ Start New Ritual</button>
+        </div>
+      </div>
+
+      <div class="panel" style="text-align:center;">
+        <div class="eyebrow">Get Your 2027 Printable &amp; Updates</div>
+        <h3 class="font-display" style="font-size:20px;margin-top:4px;">Save Your Ritual &amp; Visit TIASY LABS</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">Enter your email to save your keepsake reminder and continue to <strong>tiasylabs.gumroad.com</strong>.</p>
+        <form class="email-form" id="emailCaptureForm">
+          <input type="email" id="emailCaptureInput" required placeholder="you@example.com" />
+          <button type="submit" class="btn btn-gold">Save &amp; Visit Store ↗</button>
+        </form>
+        <p id="emailStatus" class="hidden" style="font-size:12px;color:#6ee7b7;margin-top:8px;font-weight:700;"></p>
+
+        <div class="eco-grid">
+          <div class="eco-card">
+            <div>
+              <div style="font-size:10px;font-weight:800;color:var(--gold-light);text-transform:uppercase;">Freebie Pack ($0+)</div>
+              <h4 class="font-display" style="margin-top:4px;">13 Night Ritual PDF</h4>
+              <p style="font-size:12px;color:var(--muted);margin-top:4px;">Ink-saver US Letter &amp; A4 chits + safety guide.</p>
+            </div>
+            <a href="https://tiasylabs.gumroad.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Get Freebie ↗</a>
+          </div>
+          <div class="eco-card">
+            <div>
+              <div style="font-size:10px;font-weight:800;color:#ffd1e2;text-transform:uppercase;">Savings System</div>
+              <h4 class="font-display" style="margin-top:4px;">2027 Flex Savings Challenge</h4>
+              <p style="font-size:12px;color:var(--muted);margin-top:4px;">Guilt-free skip passes and catch-up trackers.</p>
+            </div>
+            <a href="https://tiasylabs.gumroad.com/" target="_blank" rel="noopener noreferrer" class="btn btn-pink">View Challenge ↗</a>
+          </div>
+          <div class="eco-card">
+            <div>
+              <div style="font-size:10px;font-weight:800;color:var(--gold-light);text-transform:uppercase;">Full Suite</div>
+              <h4 class="font-display" style="margin-top:4px;">Flex Wealth Architecture</h4>
+              <p style="font-size:12px;color:var(--muted);margin-top:4px;">Complete 2027 planning &amp; wealth dashboards.</p>
+            </div>
+            <a href="https://tiasylabs.gumroad.com/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Explore Store ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <div id="toast" class="toast hidden"></div>
 
   <script>
     (() => {
-      const STORAGE_KEY = 'tiasy_13_ritual_v1';
-      const SAMPLE_WISHES = [
-        'Steady calm in my mornings',
-        'Clarity in every decision',
-        'Healthy energy and deep rest',
-        'Meaningful friendships and warmth',
-        'Courage to ship creative work',
-        'Financial peace and smart buffers',
-        'Joy in small everyday moments',
-        'Strong boundaries and focus',
-        'Opportunities that fit my values',
-        'Patience during slow seasons',
-        'Gratitude for how far I have come',
-        'Protection and guidance for family',
-        'A breakthrough year of aligned wealth in 2027'
+      const STORAGE_KEY = 'tiasylabs_13_ritual_tarot_v2';
+      const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'];
+      const SYMBOLS = ['✦','☾','✧','☀','❖','✶','☽','✺','◈','✵','⟡','❂','♛'];
+      const SAMPLES = [
+        'Steady calm in my mornings','Clarity in every big decision','Deep restful sleep & vitality',
+        'Warmth & loyal friendships','Courage to ship creative work','Financial peace & strong buffers',
+        'Joy in small daily moments','Healthy boundaries & focus','Aligned opportunities in 2027',
+        'Patience through slow seasons','Gratitude for how far I came','Protection & health for family',
+        'A breakthrough year of aligned wealth & wisdom in 2027'
       ];
 
-      const defaultState = () => ({
-        wishes: Array.from({ length: 13 }, () => ''),
-        sealed: false,
-        selectedIndex: null,
-        releasedIndices: [],
-        history: [],
-        vesselMode: 'fire',
-        soundEnabled: true,
-        thirteenthUnlocked: false
-      });
-
-      let state = loadState();
+      let state = load();
       let audioCtx = null;
+      let toastTimer = null;
+      let particles = [];
+      let ripples = [];
+      let animating = false;
 
-      try {
-        const manifest = {
-          name: '13 Magical Night Ritual — TIASY LABS',
-          short_name: '13 Ritual',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#3A1054',
-          theme_color: '#3A1054',
-          description: 'Interactive 13-night wish release companion by TIASY LABS.'
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (_) {}
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultState();
-          const parsed = JSON.parse(raw);
-          return {
-            ...defaultState(),
-            ...parsed,
-            wishes: Array.isArray(parsed.wishes) && parsed.wishes.length === 13 ? parsed.wishes : Array(13).fill(''),
-            releasedIndices: Array.isArray(parsed.releasedIndices) ? parsed.releasedIndices : [],
-            history: Array.isArray(parsed.history) ? parsed.history : []
-          };
-        } catch (_) {
-          return defaultState();
-        }
+      function defaults() {
+        return { wishes: Array(13).fill(''), cards: [], releasedCount: 0, mode: 'fire', sound: true, step: 1, revealedWish: '', history: [] };
       }
 
-      function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? { ...defaults(), ...JSON.parse(raw) } : defaults();
+        } catch { return defaults(); }
+      }
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
       }
 
       function ensureAudio() {
-        if (!state.soundEnabled) return null;
+        if (!state.sound) return null;
         try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          if (!audioCtx) audioCtx = new Ctx();
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
           if (audioCtx.state === 'suspended') audioCtx.resume();
           return audioCtx;
-        } catch (_) {
+        } catch {
           return null;
         }
       }
 
-      function playTone(freq, duration = 0.25, type = 'sine', volume = 0.08, delay = 0) {
-        const ctxAudio = ensureAudio();
-        if (!ctxAudio) return;
-        const now = ctxAudio.currentTime + delay;
-        const osc = ctxAudio.createOscillator();
-        const gain = ctxAudio.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        osc.connect(gain);
-        gain.connect(ctxAudio.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.03);
-      }
+      function playFireSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const duration = 1.1;
 
-      function playPickSound() {
-        playTone(587.33, 0.16, 'triangle', 0.06, 0);
-        playTone(880, 0.22, 'sine', 0.05, 0.06);
-      }
-
-      function playSealSound() {
-        [392, 523.25, 659.25].forEach((f, i) => playTone(f, 0.35, 'triangle', 0.05, i * 0.08));
-      }
-
-      function playReleaseSound(mode) {
-        if (mode === 'fire') {
-          playTone(220, 0.45, 'sawtooth', 0.03, 0);
-          playTone(440, 0.5, 'sine', 0.05, 0.08);
-        } else {
-          playTone(740, 0.35, 'sine', 0.05, 0);
-          playTone(554.37, 0.55, 'sine', 0.05, 0.12);
+        // Filtered noise burst for warm fire whoosh & crackle
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (Math.random() > 0.96 ? 1.0 : 0.25);
         }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(650, now);
+        filter.frequency.exponentialRampToValueAtTime(220, now + duration);
+        filter.Q.value = 1.1;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.28, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + duration);
+      }
+
+      function playWaterSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        // Gentle rippling water droplets
+        [0, 0.14, 0.29, 0.48].forEach((offset, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const startFreq = 420 + i * 95;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(startFreq, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(startFreq * 1.65, now + offset + 0.16);
+
+          gain.gain.setValueAtTime(0.0001, now + offset);
+          gain.gain.linearRampToValueAtTime(0.11, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + offset + 0.26);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.28);
+        });
       }
 
       function playChime() {
-        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-        notes.forEach((freq, idx) => {
-          playTone(freq, 2.2, idx % 2 === 0 ? 'sine' : 'triangle', 0.1, idx * 0.14);
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+          const t = now + i * 0.13;
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.12, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + 2.0);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 2.1);
         });
       }
 
+      // Canvas Vessel Animation
       const canvas = document.getElementById('vesselCanvas');
       const ctx = canvas.getContext('2d');
-      let particles = [];
-      let effectTimer = 0;
 
-      function triggerVesselEffect(mode) {
-        effectTimer = 110;
-        particles = Array.from({ length: 75 }, () => {
-          if (mode === 'fire') {
-            return {
-              x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
-              y: canvas.height * 0.78 + (Math.random() - 0.5) * 20,
-              vx: (Math.random() - 0.5) * 2.2,
-              vy: -(1.6 + Math.random() * 4.2),
-              r: 2 + Math.random() * 5,
+      function spawnEffect(mode) {
+        if (mode === 'fire') {
+          for (let i = 0; i < 65; i++) {
+            particles.push({
+              x: canvas.width * 0.5 + (Math.random() - 0.5) * 110,
+              y: canvas.height * 0.76,
+              vx: (Math.random() - 0.5) * 2.1,
+              vy: -(1.8 + Math.random() * 4.2),
+              r: 2 + Math.random() * 6,
               life: 1,
               decay: 0.012 + Math.random() * 0.018,
-              color: Math.random() > 0.35 ? '#FF4F8B' : '#F5E095'
-            };
+              color: Math.random() > 0.35 ? '#ff4f8b' : '#f6e29c'
+            });
           }
-          return {
-            x: canvas.width * 0.5 + (Math.random() - 0.5) * 220,
-            y: canvas.height * 0.65 + (Math.random() - 0.5) * 35,
-            vx: (Math.random() - 0.5) * 1.4,
-            vy: -(0.3 + Math.random() * 1.1),
-            r: 3 + Math.random() * 9,
-            life: 1,
-            decay: 0.01 + Math.random() * 0.014,
-            color: Math.random() > 0.4 ? '#9BE7FF' : '#FFF8EB'
-          };
-        });
+        } else {
+          for (let i = 0; i < 6; i++) {
+            ripples.push({ r: 10 + i * 18, max: 160 + i * 16, life: 1 });
+          }
+        }
       }
 
-      function renderCanvas() {
+      function drawVessel() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const grad = ctx.createRadialGradient(canvas.width / 2, canvas.height * 0.7, 20, canvas.width / 2, canvas.height * 0.6, 260);
-        if (state.vesselMode === 'fire') {
-          grad.addColorStop(0, 'rgba(255, 79, 139, 0.28)');
-          grad.addColorStop(0.5, 'rgba(212, 175, 55, 0.14)');
-          grad.addColorStop(1, 'rgba(20, 3, 31, 0)');
-        } else {
-          grad.addColorStop(0, 'rgba(120, 215, 255, 0.24)');
-          grad.addColorStop(1, 'rgba(20, 3, 31, 0)');
-        }
+        const cx = canvas.width / 2;
+        const grad = ctx.createRadialGradient(cx, canvas.height * 0.72, 16, cx, canvas.height * 0.65, 220);
+        grad.addColorStop(0, state.mode === 'fire' ? 'rgba(255,79,139,0.28)' : 'rgba(56,189,248,0.26)');
+        grad.addColorStop(1, 'rgba(18,3,28,0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+        // Vessel bowl
         ctx.save();
-        ctx.strokeStyle = '#D4AF37';
+        ctx.strokeStyle = '#d4af37';
         ctx.lineWidth = 3;
-        ctx.fillStyle = state.vesselMode === 'fire' ? '#2A0940' : '#16314A';
+        ctx.fillStyle = state.mode === 'fire' ? '#2c0a45' : '#122f47';
         ctx.beginPath();
-        ctx.moveTo(canvas.width * 0.28, canvas.height * 0.62);
-        ctx.quadraticCurveTo(canvas.width * 0.5, canvas.height * 0.96, canvas.width * 0.72, canvas.height * 0.62);
+        ctx.moveTo(cx - 110, canvas.height * 0.62);
+        ctx.quadraticCurveTo(cx, canvas.height * 0.96, cx + 110, canvas.height * 0.62);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
         ctx.restore();
 
-        if (effectTimer > 0) {
-          effectTimer--;
-          particles.forEach((p) => {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.life -= p.decay;
-            if (p.life <= 0) return;
-            ctx.globalAlpha = Math.max(0, p.life);
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
+        // Ambient flame or ripple
+        if (state.mode === 'fire' && Math.random() > 0.55) {
+          particles.push({
+            x: cx + (Math.random() - 0.5) * 60, y: canvas.height * 0.68,
+            vx: (Math.random() - 0.5) * 0.7, vy: -(0.8 + Math.random() * 1.4),
+            r: 2 + Math.random() * 3, life: 0.7, decay: 0.02, color: '#f6e29c'
           });
-          ctx.globalAlpha = 1;
         }
-        requestAnimationFrame(renderCanvas);
+
+        particles = particles.filter(p => p.life > 0);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        ripples = ripples.filter(rp => rp.life > 0);
+        ripples.forEach(rp => {
+          rp.r += 2.2; rp.life -= 0.015;
+          ctx.globalAlpha = Math.max(0, rp.life);
+          ctx.strokeStyle = '#7dd3fc';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(cx, canvas.height * 0.68, rp.r, rp.r * 0.25, 0, 0, Math.PI * 2); ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(drawVessel);
       }
 
-      function syncSelection() {
-        const remaining = Array.from({ length: 12 }, (_, i) => i).filter((i) => !state.releasedIndices.includes(i));
-        if (!state.sealed || remaining.length === 0) {
-          state.selectedIndex = null;
-        } else if (!remaining.includes(state.selectedIndex)) {
-          state.selectedIndex = remaining[0];
-        }
+      function setStep(s) {
+        state.step = s;
+        document.getElementById('step1Section').classList.toggle('hidden', s !== 1);
+        document.getElementById('step3Section').classList.toggle('hidden', s !== 3);
+        document.getElementById('step4Section').classList.toggle('hidden', s !== 4);
+        ['chip1','chip3','chip4'].forEach((id, idx) => {
+          document.getElementById(id).classList.toggle('active', s === [1,3,4][idx]);
+        });
+        save();
       }
 
-      function renderAll() {
-        syncSelection();
+      function renderWishes() {
+        const grid = document.getElementById('wishesGrid');
+        grid.innerHTML = '';
+        state.wishes.forEach((w, i) => {
+          const box = document.createElement('div');
+          box.className = 'wish-input-box';
+          box.innerHTML = `
+            <label><span>Wish ${ROMAN[i]}</span><span>#${i+1}</span></label>
+            <input type="text" maxlength="140" value="${w.replace(/"/g,'&quot;')}" placeholder="Write wish #${i+1}..." />
+          `;
+          box.querySelector('input').addEventListener('input', e => {
+            state.wishes[i] = e.target.value;
+            save();
+          });
+          grid.appendChild(box);
+        });
+      }
+
+      function renderCards() {
         const grid = document.getElementById('cardsGrid');
         grid.innerHTML = '';
+        const remaining = state.cards.filter(c => !c.released).length;
+        const heading = document.getElementById('deckHeading');
+        const sub = document.getElementById('deckSub');
 
-        const surrenderedCount = state.releasedIndices.filter((i) => i < 12).length;
-        const thirteenthIndex = 12;
-        const thirteenthUnlocked = surrenderedCount >= 12;
-        state.thirteenthUnlocked = thirteenthUnlocked;
+        if (state.releasedCount >= 12) {
+          heading.textContent = '12 Released • Draw Your 13th Wish!';
+          sub.textContent = 'Tap the glowing golden tarot card to reveal your 2027 keepsake wish.';
+        } else {
+          heading.textContent = 'Choose Tonight\'s Sealed Tarot Card';
+          sub.textContent = `Tap any face-down tarot card to release it (${state.releasedCount} / 12 released, ${remaining} left).`;
+        }
 
-        document.getElementById('cardsHint').textContent = state.sealed
-          ? 'Click any sealed card (1–12) to pick it for tonight, then hit Release Wish.'
-          : 'Write 13 wishes, then click "Shuffle & Seal 13 Cards" to pick one per night.';
-
-        const pickRandomBtn = document.getElementById('pickRandomBtn');
-        const remaining = Array.from({ length: 12 }, (_, i) => i).filter((i) => !state.releasedIndices.includes(i));
-        pickRandomBtn.classList.toggle('hidden', !state.sealed || remaining.length === 0);
-
-        state.wishes.forEach((wish, idx) => {
-          const isThirteenth = idx === thirteenthIndex;
-          const isReleased = state.releasedIndices.includes(idx);
-          const isPickable = state.sealed && !isThirteenth && !isReleased;
-          const isPicked = isPickable && state.selectedIndex === idx;
-
-          const card = document.createElement('div');
-          card.className = `wish-card rounded-2xl border p-3.5 ${
-            isThirteenth
-              ? `thirteenth sm:col-span-2 ${thirteenthUnlocked ? 'unlocked' : ''}`
-              : isReleased
-                ? 'released border-white/15'
-                : isPicked
-                  ? 'picked pickable'
-                  : isPickable
-                    ? 'pickable border-[#D4AF37]/45 bg-black/30'
-                    : 'border-[#D4AF37]/35 bg-black/25'
-          }`;
-
-          const badge = isThirteenth
-            ? thirteenthUnlocked ? 'UNLOCKED • 2027 KEEPSAKE' : 'SEALED FOR NIGHT 13'
-            : isReleased ? 'RELEASED' : isPicked ? 'PICKED FOR TONIGHT' : state.sealed ? 'TAP TO PICK' : 'DRAFT';
-
-          if (!state.sealed && !isReleased) {
-            card.innerHTML = `
-              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#F5E095] mb-1.5">
-                <span>Wish #${idx + 1}</span>
-                <span class="text-[#FF4F8B]">${badge}</span>
-              </div>
-              <input data-wish-idx="${idx}" type="text" maxlength="140" value="${escapeHtml(wish)}"
-                placeholder="${isThirteenth ? 'Your 13th wish for 2027...' : `Write wish #${idx + 1}...`}"
-                class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-sm text-[#FFF8EB] placeholder:text-white/35 focus:outline-none focus:border-[#D4AF37]" />
-            `;
-          } else {
-            const bodyText = isThirteenth && !thirteenthUnlocked
-              ? 'Unlocks automatically after 12 wishes are surrendered.'
-              : isReleased
-                ? 'Surrendered to the vessel.'
-                : isPicked
-                  ? 'Selected in the vessel — click Release Wish to surrender.'
-                  : 'Folded & sealed — click to pick.';
-            card.innerHTML = `
-              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#F5E095] mb-1">
-                <span>Wish #${idx + 1}</span>
-                <span class="${isPicked ? 'text-[#FFF3C4]' : 'text-[#FFD1E2]'}">${badge}</span>
-              </div>
-              <p class="text-sm ${isThirteenth && thirteenthUnlocked ? 'text-[#FFF3C4] font-semibold' : 'text-[#FFF8EB]/80'}">
-                ${isThirteenth && thirteenthUnlocked ? escapeHtml(wish || 'Your 13th Wish') : bodyText}
-              </p>
-            `;
-            if (isPickable) {
-              card.addEventListener('click', () => {
-                state.selectedIndex = idx;
-                saveState();
-                playPickSound();
-                renderAll();
-              });
+        state.cards.forEach((card, i) => {
+          const isLast = !card.released && state.releasedCount >= 12;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tarot-card' + (card.released ? ' released' : '') + (isLast ? ' final-unlocked' : '');
+          btn.disabled = card.released;
+          btn.innerHTML = `
+            <span class="num">${ROMAN[i % 13]}</span>
+            <span class="symbol">${isLast ? '♛' : SYMBOLS[i % 13]}</span>
+            <span class="tag">${card.released ? 'Released' : isLast ? 'Reveal #13' : 'Tap to Pick'}</span>
+          `;
+          btn.addEventListener('click', () => {
+            if (animating || card.released) return;
+            if (isLast) {
+              state.revealedWish = card.text;
+              document.getElementById('revealedWishText').textContent = `“${card.text}”`;
+              playChime();
+              setStep(4);
+              toast('Wish #13 revealed!');
+              return;
             }
-          }
-          grid.appendChild(card);
-        });
+            animating = true;
+            document.getElementById('vesselStatus').textContent = state.mode === 'fire' ? 'Releasing into fire...' : 'Dissolving in water...';
+            spawnEffect(state.mode);
+            if (state.mode === 'fire') playFireSound(); else playWaterSound();
 
-        grid.querySelectorAll('input[data-wish-idx]').forEach((input) => {
-          input.addEventListener('input', (e) => {
-            const i = Number(e.target.dataset.wishIdx);
-            state.wishes[i] = e.target.value;
-            saveState();
+            setTimeout(() => {
+              card.released = true;
+              state.releasedCount += 1;
+              state.history.push({ night: state.releasedCount, card: ROMAN[i % 13], mode: state.mode, date: new Date().toLocaleDateString() });
+              animating = false;
+              document.getElementById('vesselStatus').textContent = state.releasedCount >= 12 ? 'Wish #13 is ready to reveal!' : 'Tap next tarot card';
+              if (state.releasedCount >= 12) playChime();
+              renderCards();
+              renderHistory();
+              save();
+            }, 950);
           });
+          grid.appendChild(btn);
         });
+      }
 
-        const select = document.getElementById('cardSelect');
-        const releaseBtn = document.getElementById('releaseBtn');
-
-        if (!state.sealed) {
-          select.innerHTML = '<option value="">Shuffle &amp; seal cards first...</option>';
-          releaseBtn.disabled = true;
-        } else if (remaining.length === 0) {
-          select.innerHTML = '<option value="">All 12 wishes surrendered</option>';
-          releaseBtn.disabled = true;
-        } else {
-          select.innerHTML = remaining.map((i) => `<option value="${i}" ${state.selectedIndex === i ? 'selected' : ''}>Sealed Wish #${i + 1}</option>`).join('');
-          releaseBtn.disabled = false;
-        }
-
-        document.getElementById('progressLabel').textContent = `${surrenderedCount} of 12 Surrendered • ${
-          thirteenthUnlocked ? 'Wish #13 Unlocked' : 'Wish #13 Sealed'
-        }`;
-        document.getElementById('progressBar').style.width = `${(surrenderedCount / 12) * 100}%`;
-        document.getElementById('statusBadge').textContent = thirteenthUnlocked ? 'Complete' : state.sealed ? 'In Progress' : 'Drafting';
-
-        const revealCard = document.getElementById('revealCard');
-        const handoffBox = document.getElementById('handoffBox');
-        if (thirteenthUnlocked) {
-          revealCard.classList.add('chime-pulse');
-          document.getElementById('revealTitle').textContent = 'Your 13th Wish Is Unlocked';
-          document.getElementById('revealWishText').textContent = state.wishes[thirteenthIndex] || 'Your 2027 keepsake wish.';
-          handoffBox.classList.remove('hidden');
-        } else {
-          revealCard.classList.remove('chime-pulse');
-          document.getElementById('revealTitle').textContent = 'Sealed Until 12 Wishes Are Released';
-          document.getElementById('revealWishText').textContent = 'Once you surrender all 12 wishes, your 13th wish unlocks here with a golden chime and your 2027 TIASY LABS next steps.';
-          handoffBox.classList.add('hidden');
-        }
-
-        const fireBtn = document.getElementById('modeFireBtn');
-        const waterBtn = document.getElementById('modeWaterBtn');
-        if (state.vesselMode === 'fire') {
-          fireBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#FF4F8B] text-white transition';
-          waterBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-[#FFF8EB]/75 hover:text-white transition';
-        } else {
-          waterBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-white transition';
-          fireBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-[#FFF8EB]/75 hover:text-white transition';
-        }
-
-        document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
-        document.getElementById('soundLabel').textContent = state.soundEnabled ? 'Sound On' : 'Muted';
-
+      function renderHistory() {
         const log = document.getElementById('historyLog');
-        if (state.history.length === 0) {
-          log.innerHTML = '<li class="text-[#FFF8EB]/50">No releases recorded yet.</li>';
-        } else {
-          log.innerHTML = state.history
-            .slice()
-            .reverse()
-            .map((item) => `<li class="rounded-xl bg-black/25 border border-white/10 px-3 py-2 flex items-center justify-between gap-2">
-              <span><strong>Wish #${item.wishNumber}</strong> via ${item.mode === 'fire' ? 'Fire Pot' : 'Water Dissolve'}</span>
-              <span class="text-[#F5E095]/75 shrink-0">${escapeHtml(item.date)}</span>
-            </li>`)
-            .join('');
+        if (!state.history.length) {
+          log.innerHTML = '<div style="font-size:12px;color:var(--muted);">No nights released yet. Tap a tarot card above to begin.</div>';
+          return;
         }
+        log.innerHTML = state.history.map(h => `
+          <div class="history-item">
+            <strong style="color:var(--gold-light);">Night ${h.night} • Card ${h.card}</strong><br/>
+            <span style="color:var(--muted);">${h.mode === 'fire' ? '🔥 Fire Pot' : '💧 Water'} • ${h.date}</span>
+          </div>
+        `).join('');
       }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+      function setMode(m) {
+        state.mode = m;
+        document.getElementById('modeFireBtn').className = 'mode-btn' + (m === 'fire' ? ' active-fire' : '');
+        document.getElementById('modeWaterBtn').className = 'mode-btn' + (m === 'water' ? ' active-water' : '');
+        save();
       }
 
-      document.getElementById('cardSelect').addEventListener('change', (e) => {
-        state.selectedIndex = Number(e.target.value);
-        saveState();
-        playPickSound();
-        renderAll();
-      });
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
 
-      document.getElementById('pickRandomBtn').addEventListener('click', () => {
-        const remaining = Array.from({ length: 12 }, (_, i) => i).filter((i) => !state.releasedIndices.includes(i));
-        if (!remaining.length) return;
-        state.selectedIndex = remaining[Math.floor(Math.random() * remaining.length)];
-        saveState();
-        playPickSound();
-        renderAll();
-      });
-
-      document.getElementById('sampleBtn').addEventListener('click', () => {
-        state.wishes = [...SAMPLE_WISHES];
-        state.sealed = false;
-        state.selectedIndex = null;
-        state.releasedIndices = [];
-        state.history = [];
-        saveState();
-        renderAll();
+      document.getElementById('fillSampleBtn').addEventListener('click', () => {
+        state.wishes = [...SAMPLES];
+        renderWishes();
+        save();
+        toast('Sample wishes loaded');
       });
 
       document.getElementById('shuffleSealBtn').addEventListener('click', () => {
-        const firstTwelve = state.wishes.slice(0, 12);
-        const thirteenth = state.wishes[12] || '';
-        for (let i = firstTwelve.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [firstTwelve[i], firstTwelve[j]] = [firstTwelve[j], firstTwelve[i]];
+        const trimmed = state.wishes.map(w => w.trim());
+        if (trimmed.some(w => !w)) {
+          toast('Fill all 13 wishes or click Fill Sample Wishes.');
+          return;
         }
-        state.wishes = [...firstTwelve, thirteenth];
-        state.sealed = true;
-        state.selectedIndex = 0;
-        state.releasedIndices = [];
+        state.cards = shuffle(trimmed).map((text, idx) => ({ id: idx + 1, text, released: false }));
+        state.releasedCount = 0;
         state.history = [];
-        document.getElementById('vesselOverlayText').textContent = '13 cards sealed. Tap a card to pick, then release.';
-        saveState();
-        playSealSound();
-        renderAll();
+        setStep(3);
+        renderCards();
+        renderHistory();
+        playChime();
+        toast('13 tarot cards shuffled & sealed!');
       });
 
-      document.getElementById('releaseBtn').addEventListener('click', () => {
-        const idx = Number(document.getElementById('cardSelect').value);
-        if (Number.isNaN(idx) || state.releasedIndices.includes(idx)) return;
-        state.releasedIndices.push(idx);
-        state.history.push({
-          wishNumber: idx + 1,
-          mode: state.vesselMode,
-          date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
-        });
-        triggerVesselEffect(state.vesselMode);
-        playReleaseSound(state.vesselMode);
-        document.getElementById('vesselOverlayText').textContent = `Released Wish #${idx + 1} via ${
-          state.vesselMode === 'fire' ? 'Fire Pot' : 'Water Dissolve'
-        }.`;
-
-        const surrenderedCount = state.releasedIndices.filter((i) => i < 12).length;
-        if (surrenderedCount >= 12) {
-          playChime();
-          document.getElementById('vesselOverlayText').textContent = '12 wishes released — Wish #13 is now unlocked!';
-        }
-        saveState();
-        renderAll();
+      document.getElementById('reshuffleBtn').addEventListener('click', () => {
+        const rel = state.cards.filter(c => c.released);
+        const rem = shuffle(state.cards.filter(c => !c.released));
+        state.cards = [...rel, ...rem];
+        renderCards();
+        save();
+        toast('Deck reshuffled');
       });
 
-      document.getElementById('modeFireBtn').addEventListener('click', () => {
-        state.vesselMode = 'fire';
-        saveState();
-        renderAll();
-      });
-
-      document.getElementById('modeWaterBtn').addEventListener('click', () => {
-        state.vesselMode = 'water';
-        saveState();
-        renderAll();
-      });
+      document.getElementById('modeFireBtn').addEventListener('click', () => setMode('fire'));
+      document.getElementById('modeWaterBtn').addEventListener('click', () => setMode('water'));
 
       document.getElementById('soundToggleBtn').addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        saveState();
-        if (state.soundEnabled) playPickSound();
-        renderAll();
+        state.sound = !state.sound;
+        document.getElementById('soundToggleBtn').textContent = state.sound ? '🔊 Sound On' : '🔇 Muted';
+        save();
       });
 
       document.getElementById('testChimeBtn').addEventListener('click', () => {
-        state.soundEnabled = true;
-        saveState();
-        renderAll();
+        state.sound = true;
+        document.getElementById('soundToggleBtn').textContent = '🔊 Sound On';
         playChime();
+        toast('Playing chime ♪');
       });
 
       document.getElementById('replayChimeBtn').addEventListener('click', () => {
-        state.soundEnabled = true;
-        saveState();
-        renderAll();
+        state.sound = true;
         playChime();
       });
 
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'tiasy-13-ritual-backup.json';
-        a.click();
-        URL.revokeObjectURL(url);
+      function resetAll() {
+        state = defaults();
+        save();
+        renderWishes();
+        renderHistory();
+        setStep(1);
+        toast('Ritual reset');
+      }
+      document.getElementById('resetBtn').addEventListener('click', resetAll);
+      document.getElementById('startNewBtn').addEventListener('click', resetAll);
+
+      document.getElementById('emailCaptureForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('emailCaptureInput').value.trim();
+        if (!email) return;
+        try {
+          const list = JSON.parse(localStorage.getItem('tiasylabs_ritual_emails') || '[]');
+          if (!list.includes(email)) list.push(email);
+          localStorage.setItem('tiasylabs_ritual_emails', JSON.stringify(list));
+        } catch {}
+        const st = document.getElementById('emailStatus');
+        st.textContent = 'Saved! Opening tiasylabs.gumroad.com...';
+        st.classList.remove('hidden');
+        window.open('https://tiasylabs.gumroad.com/', '_blank', 'noopener,noreferrer');
       });
 
-      document.getElementById('importJsonInput').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            if (Array.isArray(parsed.wishes) && parsed.wishes.length === 13) {
-              state = { ...defaultState(), ...parsed };
-              saveState();
-              renderAll();
-            }
-          } catch (_) {}
-        };
-        reader.readAsText(file);
-      });
-
-      document.getElementById('resetBtn').addEventListener('click', () => {
-        state = defaultState();
-        saveState();
-        document.getElementById('vesselOverlayText').textContent = 'Shuffle & seal your 13 cards to begin Night 1.';
-        renderAll();
-      });
-
-      const installModal = document.getElementById('installModal');
-      document.getElementById('installGuideBtn').addEventListener('click', () => {
-        installModal.classList.remove('hidden');
-        installModal.classList.add('flex');
-      });
-      document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
-        installModal.classList.add('hidden');
-        installModal.classList.remove('flex');
-      });
-      installModal.addEventListener('click', (e) => {
-        if (e.target === installModal) {
-          installModal.classList.add('hidden');
-          installModal.classList.remove('flex');
-        }
-      });
-
-      renderAll();
-      renderCanvas();
+      // Init
+      document.getElementById('soundToggleBtn').textContent = state.sound ? '🔊 Sound On' : '🔇 Muted';
+      renderWishes();
+      setMode(state.mode);
+      renderHistory();
+      if (state.cards.length === 13) {
+        renderCards();
+        if (state.revealedWish) document.getElementById('revealedWishText').textContent = `“${state.revealedWish}”`;
+        setStep(state.step === 4 && state.revealedWish ? 4 : 3);
+      } else {
+        setStep(1);
+      }
+      drawVessel();
     })();
   </script>
 </body>
